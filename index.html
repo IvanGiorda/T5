@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat WebSocket con Nick</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 20px; }
+    .card { max-width: 720px; margin: 0 auto; border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    input, button { padding: 10px; border-radius: 8px; border: 1px solid #ccc; flex: 1; }
+    button { cursor: pointer; }
+    #status { margin-bottom: 8px; font-size: 0.9rem; }
+    #log { height: 360px; overflow: auto; border: 1px solid #eee; border-radius: 8px; padding: 8px; background: #fafafa; }
+    .msg { margin: 6px 0; }
+    .time { opacity: .6; font-size: .85em; margin-left: 6px; }
+    .me { font-weight: 600; }
+    .sys { color: #555; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Chat WebSocket <small style="font-size: .6em; opacity:.7">con Nick</small></h2>
+    <div id="status">Estado: <b id="state">Desconectado</b></div>
+
+    <div class="row">
+      <input id="nick" type="text" placeholder="Tu Nick"/>
+      <button id="btnConnect">Conectar</button>
+      <button id="btnDisconnect" disabled>Desconectar</button>
+    </div>
+
+    <div id="log" aria-live="polite" aria-atomic="false"></div>
+
+    <div class="row">
+      <input id="message" type="text" placeholder="Escribe un mensaje" />
+      <button id="btnSend" disabled>Enviar</button>
+    </div>
+  </div>
+
+  <script src="./client.js"></script>
+</body>
+</html>
